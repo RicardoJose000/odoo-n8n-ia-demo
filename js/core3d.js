@@ -32,7 +32,7 @@ function start(renderer) {
   camera.position.set(0, 0.4, 12);
 
   const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(4, 6, 5); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffb27f, 1.2); rim.position.set(-5, -2, -4); scene.add(rim);
+  const rim = new THREE.DirectionalLight(0x7c9cff, 1.6); rim.position.set(-5, -2, -4); scene.add(rim);
   scene.add(new THREE.AmbientLight(0xffffff, 0.35));
 
   const world = new THREE.Group(); scene.add(world);
@@ -41,33 +41,33 @@ function start(renderer) {
   const core = new THREE.Group(); world.add(core);
   // pearly faceted crystal: back faces tinted, front faces iridescent, heart glows through
   const crystalGeo = new THREE.IcosahedronGeometry(1.3, 0);
-  const back = new THREE.Mesh(crystalGeo, new THREE.MeshPhysicalMaterial({ color: new THREE.Color("#b9c0ff"), roughness: 0.25, metalness: 0.0, transparent: true, opacity: 0.35, side: THREE.BackSide, flatShading: true, depthWrite: false }));
+  const back = new THREE.Mesh(crystalGeo, new THREE.MeshPhysicalMaterial({ color: new THREE.Color("#4d6bff"), roughness: 0.25, metalness: 0.0, transparent: true, opacity: 0.4, side: THREE.BackSide, flatShading: true, depthWrite: false }));
   const glass = new THREE.Mesh(crystalGeo, new THREE.MeshPhysicalMaterial({ color: new THREE.Color("#eef0ff"), roughness: 0.06, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.04, iridescence: 1, iridescenceIOR: 1.35, iridescenceThicknessRange: [180, 620], transparent: true, opacity: 0.5, flatShading: true, depthWrite: false, envMapIntensity: 1.4 }));
   glass.add(back);
-  glass.add(new THREE.LineSegments(new THREE.EdgesGeometry(crystalGeo), new THREE.LineBasicMaterial({ color: 0x3446ff, transparent: true, opacity: 0.55 })));
+  glass.add(new THREE.LineSegments(new THREE.EdgesGeometry(crystalGeo), new THREE.LineBasicMaterial({ color: 0x9db2ff, transparent: true, opacity: 0.75 })));
   core.add(glass);
-  const halo = new THREE.Mesh(new THREE.SphereGeometry(0.62, 32, 32), new THREE.MeshBasicMaterial({ color: 0xff8a45, transparent: true, opacity: 0.3, depthWrite: false }));
+  const halo = new THREE.Mesh(new THREE.SphereGeometry(0.62, 32, 32), new THREE.MeshBasicMaterial({ color: 0x35d4c0, transparent: true, opacity: 0.3, depthWrite: false }));
   core.add(halo);
-  const heartMat = new THREE.MeshStandardMaterial({ color: 0xff7a2f, emissive: 0xff7a2f, emissiveIntensity: 2.2, roughness: 0.3 });
+  const heartMat = new THREE.MeshStandardMaterial({ color: 0x35d4c0, emissive: 0x35d4c0, emissiveIntensity: 2.2, roughness: 0.3 });
   const heart = new THREE.Mesh(new THREE.SphereGeometry(0.4, 48, 48), heartMat);
   core.add(heart);
-  const wire = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.62, 1)), new THREE.LineBasicMaterial({ color: 0x0f1320, transparent: true, opacity: 0.16 }));
+  const wire = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.62, 1)), new THREE.LineBasicMaterial({ color: 0xb9c8ff, transparent: true, opacity: 0.14 }));
   core.add(wire);
 
   // orbit rings
   const rings = [];
   [[2.35, 1.2, 0.3], [2.9, -0.5, 0.9], [3.5, 0.25, -0.6]].forEach(([r, rx, rz], i) => {
-    const m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.006, 8, 220), new THREE.MeshBasicMaterial({ color: 0x0f1320, transparent: true, opacity: 0.18 - i * 0.03 }));
+    const m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.006, 8, 220), new THREE.MeshBasicMaterial({ color: 0xb9c8ff, transparent: true, opacity: 0.2 - i * 0.04 }));
     m.rotation.set(Math.PI / 2 + rx, 0, rz); world.add(m); rings.push(m);
   });
 
   /* ---- satellites ---- */
   const NODES = [
-    { key: "correo", label: "Correo", color: "#A545D6", pos: [-2.6, 1.4, 0.4] },
-    { key: "excel", label: "Excel", color: "#1F9D55", pos: [-2.5, -1.5, 0.7] },
-    { key: "ia", label: "IA", color: "#FF7A2F", pos: [2.6, 1.5, -0.2] },
-    { key: "odoo", label: "Odoo", color: "#3446FF", pos: [2.5, -1.3, 0.6] },
-    { key: "equipo", label: "Equipo", color: "#10B482", pos: [0.3, -2.6, 0.2] }
+    { key: "correo", label: "Correo", color: "#9D7BFF", pos: [-2.6, 1.4, 0.4] },
+    { key: "excel", label: "Excel", color: "#3DDC97", pos: [-2.5, -1.5, 0.7] },
+    { key: "ia", label: "IA", color: "#FFB357", pos: [2.6, 1.5, -0.2] },
+    { key: "odoo", label: "Odoo", color: "#4D7CFF", pos: [2.5, -1.3, 0.6] },
+    { key: "equipo", label: "Equipo", color: "#FF7EB3", pos: [0.3, -2.6, 0.2] }
   ];
   const nodeGeo = new RoundedBoxGeometry(0.62, 0.62, 0.62, 5, 0.16);
   NODES.forEach(n => {
@@ -82,7 +82,7 @@ function start(renderer) {
     labelsBox.appendChild(el); n.el = el;
   });
   const coreLabel = document.createElement("span");
-  coreLabel.className = "sys-label on"; coreLabel.innerHTML = `<i style="background:#FF7A2F"></i>n8n`;
+  coreLabel.className = "sys-label on"; coreLabel.innerHTML = `<i style="background:#35D4C0"></i>n8n`;
   labelsBox.appendChild(coreLabel);
 
   const N = k => NODES.find(n => n.key === k);
@@ -104,9 +104,9 @@ function start(renderer) {
     const mid = A.clone().lerp(B, 0.5); mid.z += (i % 2 ? 0.9 : -0.9); mid.y += (i % 2 ? 0.35 : -0.35);
     L.curve = new THREE.QuadraticBezierCurve3(A.clone(), mid, B.clone());
     const pts = L.curve.getPoints(60);
-    L.line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x0f1320, transparent: true, opacity: 0.12 }));
+    L.line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xb9c8ff, transparent: true, opacity: 0.12 }));
     world.add(L.line);
-    const color = new THREE.Color(L.a === CORE ? "#FF7A2F" : (L.a.mesh ? L.a.mesh.material.color : "#FF7A2F"));
+    const color = new THREE.Color(L.a === CORE ? "#35D4C0" : (L.a.mesh ? L.a.mesh.material.color : "#35D4C0"));
     L.pMat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.0 });
     L.inst = new THREE.InstancedMesh(pGeo, L.pMat, PER);
     L.offsets = Array.from({ length: PER }, (_, k) => k / PER);
@@ -117,9 +117,9 @@ function start(renderer) {
   /* ---- soft floor shadow ---- */
   const sc = document.createElement("canvas"); sc.width = sc.height = 256;
   const g = sc.getContext("2d"); const grd = g.createRadialGradient(128, 128, 0, 128, 128, 128);
-  grd.addColorStop(0, "rgba(15,19,32,.13)"); grd.addColorStop(1, "rgba(15,19,32,0)");
+  grd.addColorStop(0, "rgba(77,124,255,.2)"); grd.addColorStop(1, "rgba(77,124,255,0)");
   g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false, toneMapped: false }));
   floor.rotation.x = -Math.PI / 2; floor.position.y = -4.2; scene.add(floor);
 
   /* ---- state ---- */

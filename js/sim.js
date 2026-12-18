@@ -4,10 +4,10 @@
   const $ = (s, r = document) => r.querySelector(s);
 
   const AREAS = {
-    adm: { name: "Administración", color: "#3446FF" },
-    ven: { name: "Ventas", color: "#FF7A2F" },
-    com: { name: "Compras e inventario", color: "#10B482" },
-    ope: { name: "Operación", color: "#A545D6" }
+    adm: { name: "Administración", color: "#4D7CFF" },
+    ven: { name: "Ventas", color: "#FFB357" },
+    com: { name: "Compras e inventario", color: "#35D4C0" },
+    ope: { name: "Operación", color: "#9D7BFF" }
   };
 
   const TEAM_BASE = [
@@ -263,7 +263,7 @@
     if (soon.length) items.push(`${soon.length} vence${soon.length > 1 ? "n" : ""} hoy o mañana, con recordatorio enviado.`);
     items.push(`Más carga: ${busiest.m.name} con ${busiest.l} abierta${busiest.l === 1 ? "" : "s"}.`);
     items.push(`${S.autoCount} solicitud${S.autoCount === 1 ? "" : "es"} convertida${S.autoCount === 1 ? "" : "s"} en tarea sin intervención.`);
-    el.repBody.innerHTML = `<div class="rep-grid"><div><b>${open.length}</b><span>abiertas</span></div><div><b>${done}</b><span>terminadas</span></div><div><b style="color:#FFB27F">${soon.length}</b><span>por vencer</span></div><div><b style="color:#FF8D8F">${late.length}</b><span>vencidas</span></div></div><ul class="rep-list">${items.map(i => `<li>${i}</li>`).join("")}</ul>`;
+    el.repBody.innerHTML = `<div class="rep-grid"><div><b>${open.length}</b><span>abiertas</span></div><div><b>${done}</b><span>terminadas</span></div><div><b style="color:#FFB357">${soon.length}</b><span>por vencer</span></div><div><b style="color:#FF8D8F">${late.length}</b><span>vencidas</span></div></div><ul class="rep-list">${items.map(i => `<li>${i}</li>`).join("")}</ul>`;
   }
 
   function toast(html) {

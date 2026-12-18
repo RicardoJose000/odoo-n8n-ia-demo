@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Odoo · n8n · IA | Demo de operación automática</title>
-<meta name="description" content="Demo interactiva: asignación y seguimiento automático de tareas en Odoo con n8n y un agente de IA.">
-<meta name="theme-color" content="#F3EFE7">
+<meta name="description" content="Demo interactiva: implementación y optimización de Odoo, asignación y seguimiento automático de tareas con n8n y agentes de IA.">
+<meta name="theme-color" content="#070B16">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230F1320'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23FF7A2F' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23070B16'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%234D7CFF' stroke-width='3'/%3E%3C/svg%3E">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -21,26 +21,25 @@
 </head>
 <body>
 
-<!-- film grain + cursor -->
 <div class="grain" aria-hidden="true"></div>
 <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"><em></em></span></div>
+<div class="progress" aria-hidden="true"><i></i></div>
 
-<!-- loader -->
 <div class="loader" aria-hidden="true">
   <div class="loader-top"><span>Odoo</span><span>n8n</span><span>IA</span></div>
   <div class="loader-count"><span class="lc-num">00</span><span class="lc-pct">%</span></div>
   <div class="loader-bar"><i></i></div>
-  <div class="loader-foot"><span>Rodando escena 01</span><span class="mono">TC 00:00:00:00</span></div>
+  <div class="loader-foot"><span>Preparando escena 01</span><span class="mono">TC 00:00:00:00</span></div>
 </div>
 
-<!-- header -->
 <header class="nav">
   <a href="#top" class="brand" aria-label="Inicio">
     <span class="brand-mark"><i></i></span>
     <span class="brand-txt">Odoo <em>×</em> n8n <em>×</em> IA</span>
   </a>
   <nav class="nav-links" aria-label="Secciones">
-    <a href="#sistema">Sistema</a>
+    <a href="#requisitos">Requisitos</a>
+    <a href="#flujo">Flujo n8n</a>
     <a href="#demo">Demo en vivo</a>
     <a href="#agente">Agente IA</a>
     <a href="#plan">Plan</a>
@@ -50,14 +49,44 @@
 
 <main id="top">
 
-<!-- ================= ESCENA 01 · HERO ================= -->
+<!-- ================= 01 HERO ================= -->
 <section class="hero" data-scene="01">
   <div class="hero-media">
-    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/video/33407.jpg">
-      <source src="assets/video/33407.mp4" type="video/mp4">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/video/23282.jpg">
+      <source src="assets/video/23282.mp4" type="video/mp4">
     </video>
     <div class="hero-shade"></div>
   </div>
+
+  <div class="wall" aria-hidden="true">
+    <div class="wall-3d">
+      <div class="wall-col" data-speed="38">
+        <div class="wall-track">
+          <figure class="tile"><video muted loop playsinline preload="none" data-lazy poster="assets/video/s/33407.jpg"><source data-src="assets/video/s/33407.mp4" type="video/mp4"></video><figcaption class="mono">CAM A · Equipo</figcaption></figure>
+          <figure class="tile"><img src="assets/img/5716001.jpg" alt=""><figcaption class="mono">Reportes</figcaption></figure>
+          <figure class="tile"><video muted loop playsinline preload="none" data-lazy poster="assets/video/s/17435.jpg"><source data-src="assets/video/s/17435.mp4" type="video/mp4"></video><figcaption class="mono">CAM B · Administración</figcaption></figure>
+          <figure class="tile"><img src="assets/img/3184339.jpg" alt=""><figcaption class="mono">Ventas</figcaption></figure>
+        </div>
+      </div>
+      <div class="wall-col" data-speed="-30">
+        <div class="wall-track">
+          <figure class="tile"><video muted loop playsinline preload="none" data-lazy poster="assets/video/s/23237.jpg"><source data-src="assets/video/s/23237.mp4" type="video/mp4"></video><figcaption class="mono">CAM C · Operación</figcaption></figure>
+          <figure class="tile"><img src="assets/img/4483942.jpg" alt=""><figcaption class="mono">Inventario</figcaption></figure>
+          <figure class="tile"><video muted loop playsinline preload="none" data-lazy poster="assets/video/s/42648.jpg"><source data-src="assets/video/s/42648.mp4" type="video/mp4"></video><figcaption class="mono">CAM D · Dirección</figcaption></figure>
+          <figure class="tile"><img src="assets/img/1181675.jpg" alt=""><figcaption class="mono">Flujos n8n</figcaption></figure>
+        </div>
+      </div>
+      <div class="wall-col" data-speed="44">
+        <div class="wall-track">
+          <figure class="tile"><video muted loop playsinline preload="none" data-lazy poster="assets/video/s/17450.jpg"><source data-src="assets/video/s/17450.mp4" type="video/mp4"></video><figcaption class="mono">CAM E · Agente IA</figcaption></figure>
+          <figure class="tile"><img src="assets/img/3182812.jpg" alt=""><figcaption class="mono">Equipo</figcaption></figure>
+          <figure class="tile"><video muted loop playsinline preload="none" data-lazy poster="assets/video/s/23108.jpg"><source data-src="assets/video/s/23108.mp4" type="video/mp4"></video><figcaption class="mono">CAM F · Servidores</figcaption></figure>
+          <figure class="tile"><img src="assets/img/669615.jpg" alt=""><figcaption class="mono">Seguimiento</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="letterbox top"></div><div class="letterbox bottom"></div>
   <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
 
@@ -68,10 +97,10 @@
       <span class="ln"><span class="w">trabaje</span> <span class="w serif">para</span></span>
       <span class="ln"><span class="w">su</span> <span class="w">equipo.</span></span>
     </h1>
-    <p class="hero-sub">Tareas que se asignan solas, seguimiento sin perseguir a nadie y un agente de IA que resume el día. Todo sobre su Odoo, conectado con n8n.</p>
+    <p class="hero-sub">Odoo bien aprovechado, tareas que se asignan solas, seguimiento sin perseguir a nadie y agentes de IA. Todo conectado con n8n y documentado para su equipo.</p>
     <div class="hero-cta">
-      <a href="#demo" class="btn btn-light magnetic"><span>Probar la demo</span><i class="arr">→</i></a>
-      <a href="#plan" class="btn btn-ghost magnetic"><span>Ver el plan</span></a>
+      <a href="#demo" class="btn btn-primary magnetic"><span>Probar la demo</span><i class="arr">→</i></a>
+      <a href="#requisitos" class="btn btn-ghost magnetic"><span>Ver lo que pidió</span></a>
     </div>
   </div>
 
@@ -81,22 +110,50 @@
     <div><b data-count="4">0</b><span>áreas por conectar</span></div>
     <div><b><span data-count="1">0</span>%</b><span>del potencial en uso hoy</span></div>
   </div>
-  <div class="scroll-hint mono"><i></i>Scroll</div>
 </section>
 
-<!-- ================= MARQUEE ================= -->
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>Asignar</span><i>✦</i><span class="serif">seguir</span><i>✦</i><span>resumir</span><i>✦</i><span class="serif">automatizar</span><i>✦</i>
-    <span>Asignar</span><i>✦</i><span class="serif">seguir</span><i>✦</i><span>resumir</span><i>✦</i><span class="serif">automatizar</span><i>✦</i>
+    <span>implementar</span><i>✦</i><span class="serif">asignar</span><i>✦</i><span>seguir</span><i>✦</i><span class="serif">automatizar</span><i>✦</i><span>documentar</span><i>✦</i>
+    <span>implementar</span><i>✦</i><span class="serif">asignar</span><i>✦</i><span>seguir</span><i>✦</i><span class="serif">automatizar</span><i>✦</i><span>documentar</span><i>✦</i>
   </div>
 </div>
 
-<!-- ================= ESCENA 02 · HOY (film strip) ================= -->
-<section class="strip-sec" id="hoy" data-scene="02">
+<!-- ================= 02 REQUISITOS ================= -->
+<section class="req" id="requisitos" data-scene="02">
+  <div class="sec-head">
+    <p class="scene-tag mono"><span>ESC. 02</span> Lo que pidió, punto por punto</p>
+    <h2 class="h2 reveal-lines">Cinco requisitos.<br><span class="serif">Cada uno con su respuesta.</span></h2>
+  </div>
+  <div class="bento">
+    <a href="#demo" class="b-card b-big">
+      <div class="b-media"><video muted loop playsinline preload="none" data-lazy poster="assets/video/33407.jpg"><source data-src="assets/video/33407.mp4" type="video/mp4"></video></div>
+      <div class="b-body"><span class="b-n mono">REQ 01</span><h3>Asignación y seguimiento automático de tareas</h3><p>Cada solicitud llega a la persona correcta según área y carga. Recordatorios antes de vencer y aviso al líder si algo se atora.</p><b class="b-link">Verlo funcionando <i>→</i></b></div>
+    </a>
+    <a href="#optimizar" class="b-card">
+      <div class="b-media"><img src="assets/img/3861958.jpg" alt="Persona trabajando con varias pantallas" loading="lazy"></div>
+      <div class="b-body"><span class="b-n mono">REQ 02</span><h3>Implementar y optimizar Odoo</h3><p>Usar las apps que ya pagan y hoy no se usan.</p><b class="b-link">Ver optimización <i>→</i></b></div>
+    </a>
+    <a href="#flujo" class="b-card">
+      <div class="b-media"><img src="assets/img/1181675.jpg" alt="Pantallas con código" loading="lazy"></div>
+      <div class="b-body"><span class="b-n mono">REQ 03</span><h3>Integraciones Odoo + n8n</h3><p>Flujos claros entre Odoo, correo y Excel.</p><b class="b-link">Ver el flujo <i>→</i></b></div>
+    </a>
+    <a href="#agente" class="b-card">
+      <div class="b-media"><img src="assets/img/5716001.jpg" alt="Gráficas de resultados en una laptop" loading="lazy"></div>
+      <div class="b-body"><span class="b-n mono">REQ 04</span><h3>Agentes de IA</h3><p>Leen, priorizan, asignan y resumen el día.</p><b class="b-link">Hablar con el agente <i>→</i></b></div>
+    </a>
+    <a href="#docs" class="b-card">
+      <div class="b-media"><img src="assets/img/669615.jpg" alt="Documentos de trabajo con gráficas" loading="lazy"></div>
+      <div class="b-body"><span class="b-n mono">REQ 05</span><h3>Documentado y mantenible</h3><p>Manual, guía técnica y mapa de cada flujo.</p><b class="b-link">Ver documentación <i>→</i></b></div>
+    </a>
+  </div>
+</section>
+
+<!-- ================= 03 HOY (film strip) ================= -->
+<section class="strip-sec" id="hoy" data-scene="03">
   <div class="strip-pin">
     <div class="strip-head">
-      <p class="scene-tag mono dark"><span>ESC. 02</span> Así se trabaja hoy</p>
+      <p class="scene-tag mono"><span>ESC. 03</span> Así se trabaja hoy</p>
       <h2 class="h2 reveal-lines">Diez años de datos.<br><span class="serif">Mucho trabajo a mano.</span></h2>
     </div>
     <div class="film">
@@ -106,7 +163,7 @@
           <figcaption><span class="mono">FR 01</span>Las tareas se asignan a mano, por mensaje o de palabra.</figcaption>
         </figure>
         <figure class="frame">
-          <div class="frame-img"><img src="assets/img/3184292.jpg" alt="Equipo revisando gráficas en papel" loading="lazy"></div>
+          <div class="frame-img"><video muted loop playsinline preload="none" data-lazy poster="assets/video/s/17435.jpg"><source data-src="assets/video/s/17435.mp4" type="video/mp4"></video></div>
           <figcaption><span class="mono">FR 02</span>El seguimiento vive en Excel y en el correo, fuera de Odoo.</figcaption>
         </figure>
         <figure class="frame">
@@ -114,8 +171,12 @@
           <figcaption><span class="mono">FR 03</span>La operación se entera del atraso cuando ya es tarde.</figcaption>
         </figure>
         <figure class="frame">
+          <div class="frame-img"><img src="assets/img/3184292.jpg" alt="Equipo revisando gráficas impresas" loading="lazy"></div>
+          <figcaption><span class="mono">FR 04</span>Los reportes se arman a mano cada semana.</figcaption>
+        </figure>
+        <figure class="frame">
           <div class="frame-img"><img src="assets/img/3183150.jpg" alt="Equipo trabajando alrededor de una mesa" loading="lazy"></div>
-          <figcaption><span class="mono">FR 04</span>Odoo tiene todo, pero se usa cerca del 1%.</figcaption>
+          <figcaption><span class="mono">FR 05</span>Odoo tiene todo, pero se usa cerca del 1%.</figcaption>
         </figure>
         <div class="frame frame-end">
           <p class="mono">CORTE</p>
@@ -126,8 +187,8 @@
   </div>
 </section>
 
-<!-- ================= ESCENA 03 · SISTEMA (3D) ================= -->
-<section class="sys" id="sistema" data-scene="03">
+<!-- ================= 04 SISTEMA 3D ================= -->
+<section class="sys" id="sistema" data-scene="04">
   <div class="sys-grid">
     <div class="sys-stage">
       <canvas id="core3d" aria-label="Animación 3D: n8n conecta Odoo, IA, equipo, correo y Excel"></canvas>
@@ -136,7 +197,7 @@
     </div>
     <div class="sys-steps">
       <div class="sys-intro">
-        <p class="scene-tag mono dark"><span>ESC. 03</span> Cómo funciona</p>
+        <p class="scene-tag mono"><span>ESC. 04</span> Cómo funciona</p>
         <h2 class="h2 reveal-lines">Un solo flujo.<br><span class="serif">Cinco movimientos.</span></h2>
       </div>
       <article class="step" data-step="0"><span class="step-n mono">01</span><h3>Llega una solicitud</h3><p>Un correo, un formulario o una fila de Excel. Ya no hay que reenviarla a nadie.</p></article>
@@ -148,10 +209,35 @@
   </div>
 </section>
 
-<!-- ================= ESCENA 04 · DEMO EN VIVO ================= -->
-<section class="demo" id="demo" data-scene="04">
+<!-- ================= 05 FLUJO N8N ================= -->
+<section class="wf-sec" id="flujo" data-scene="05">
+  <div class="sec-head split">
+    <div>
+      <p class="scene-tag mono"><span>ESC. 05</span> Integración Odoo + n8n</p>
+      <h2 class="h2 reveal-lines">Así se ve el flujo<br><span class="serif">por dentro.</span></h2>
+    </div>
+    <div class="wf-side">
+      <p class="lead">Cada flujo queda en n8n con nombres claros y notas, para que su equipo lo pueda abrir y ajustar. Presione ejecutar y siga el recorrido.</p>
+      <button class="btn btn-primary magnetic" id="wfRun" type="button"><span>Ejecutar flujo</span><i class="arr">▶</i></button>
+    </div>
+  </div>
+  <div class="wf-frame">
+    <div class="wf-bar mono"><span class="wf-dot"></span>Operación · Solicitudes y seguimiento <span class="wf-hint">Deslice →</span><em>Activo</em></div>
+    <div class="wf-scroll">
+      <div class="wf" id="wf">
+        <svg class="wf-links" viewBox="0 0 1200 560" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="wf-lane mono" style="top:2.5%">FLUJO 1 · SOLICITUD → TAREA ASIGNADA</div>
+        <div class="wf-lane mono" style="top:63%">FLUJO 2 · SEGUIMIENTO DIARIO 08:00</div>
+      </div>
+    </div>
+    <div class="wf-log mono" id="wfLog" aria-live="polite"><span>›</span> Listo para ejecutar</div>
+  </div>
+</section>
+
+<!-- ================= 06 DEMO EN VIVO ================= -->
+<section class="demo" id="demo" data-scene="06">
   <div class="sec-head">
-    <p class="scene-tag mono dark"><span>ESC. 04</span> Demo en vivo · datos de ejemplo</p>
+    <p class="scene-tag mono"><span>ESC. 06</span> Demo en vivo · datos de ejemplo</p>
     <h2 class="h2 reveal-lines">Pruébelo usted.<br><span class="serif">Usted mira, el sistema trabaja.</span></h2>
   </div>
 
@@ -161,7 +247,6 @@
       <span class="app-title">Centro de operaciones · <b>Odoo + n8n</b></span>
       <span class="app-day mono" id="simDay">Día 1 · 08:00</span>
     </div>
-
     <div class="app-controls">
       <button class="cbtn primary" id="btnNew"><span class="plus">+</span> Nueva solicitud</button>
       <button class="cbtn" id="btnDay">Pasar 1 día <span class="mono">⏭</span></button>
@@ -175,15 +260,11 @@
         <div class="kpi good"><b id="kSaved">0</b><span>min ahorrados</span></div>
       </div>
     </div>
-
     <div class="app-grid">
-      <!-- inbox -->
       <div class="panel inbox">
         <div class="ph"><h4>Bandeja</h4><span class="badge" id="inboxCount">0</span></div>
         <ul class="mail-list" id="mailList"></ul>
       </div>
-
-      <!-- pipeline + ai card -->
       <div class="panel flow">
         <div class="ph"><h4>Flujo n8n</h4><span class="mono small" id="flowStatus">en espera</span></div>
         <div class="pipe" id="pipe">
@@ -209,14 +290,10 @@
           <p class="ai-why" id="aiWhy"></p>
         </div>
       </div>
-
-      <!-- team load -->
       <div class="panel team">
         <div class="ph"><h4>Carga del equipo</h4><span class="mono small">14 personas</span></div>
         <div class="team-list" id="teamList"></div>
       </div>
-
-      <!-- kanban -->
       <div class="panel board">
         <div class="ph"><h4>Tareas en Odoo</h4><span class="mono small">Proyecto · Operación diaria</span></div>
         <div class="cols">
@@ -225,8 +302,6 @@
           <div class="col"><div class="col-h"><span>Hecho</span><em id="cDone">0</em></div><div class="col-b" id="colDone"></div></div>
         </div>
       </div>
-
-      <!-- alerts -->
       <div class="panel alerts">
         <div class="ph"><h4>Alertas y recordatorios</h4><span class="badge warn" id="alertCount">0</span></div>
         <ul class="alert-list" id="alertList"><li class="empty">Sin alertas por ahora. Pase un día para ver el seguimiento.</li></ul>
@@ -236,17 +311,17 @@
   <div class="toasts" id="toasts" aria-live="polite"></div>
 </section>
 
-<!-- ================= ESCENA 05 · AGENTE IA ================= -->
-<section class="agent" id="agente" data-scene="05">
+<!-- ================= 07 AGENTE IA ================= -->
+<section class="agent" id="agente" data-scene="07">
   <div class="agent-media">
     <video muted loop playsinline preload="none" data-lazy poster="assets/video/17450.jpg"><source data-src="assets/video/17450.mp4" type="video/mp4"></video>
     <div class="agent-shade"></div>
   </div>
   <div class="agent-inner">
     <div class="agent-copy">
-      <p class="scene-tag mono"><span>ESC. 05</span> Agente de IA</p>
-      <h2 class="h2 light reveal-lines">Pregunte como<br><span class="serif">le preguntaría a su gerente.</span></h2>
-      <p class="lead light">El agente lee Odoo en tiempo real. Pregunte por un área, una persona o lo que está atrasado. Las respuestas salen de la demo de arriba.</p>
+      <p class="scene-tag mono"><span>ESC. 07</span> Agente de IA</p>
+      <h2 class="h2 reveal-lines">Pregunte como<br><span class="serif">le preguntaría a su gerente.</span></h2>
+      <p class="lead">El agente lee Odoo en tiempo real. Pregunte por un área, una persona o lo que está atrasado. Las respuestas salen de la demo de arriba.</p>
     </div>
     <div class="chat glass" id="chat">
       <div class="chat-h"><span class="ai-dot"></span><b>Agente de operación</b><span class="mono small">conectado a Odoo</span></div>
@@ -271,15 +346,39 @@
   </div>
 </section>
 
-<!-- ================= ESCENA 06 · DIAGNOSTICO ================= -->
-<section class="diag" id="diagnostico" data-scene="06">
+<!-- ================= 08 OPTIMIZAR ODOO ================= -->
+<section class="opt" id="optimizar" data-scene="08">
+  <div class="opt-grid">
+    <div class="opt-copy">
+      <p class="scene-tag mono"><span>ESC. 08</span> Implementar y optimizar Odoo</p>
+      <h2 class="h2 reveal-lines">Del 1%<br><span class="serif">a todo su potencial.</span></h2>
+      <p class="lead">Muchas apps ya vienen en su suscripción y hoy no se usan. El diagnóstico confirma cuáles conviene activar y las configuramos para su forma de trabajar.</p>
+      <div class="seg" role="tablist" aria-label="Vista de uso de Odoo">
+        <button type="button" role="tab" aria-selected="true" data-mode="hoy" class="on">Hoy</button>
+        <button type="button" role="tab" aria-selected="false" data-mode="plan">Con el plan</button>
+        <i class="seg-pill"></i>
+      </div>
+      <div class="meter">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="m-bg"/><circle cx="60" cy="60" r="52" class="m-fg" id="meterFg"/></svg>
+        <div class="m-val"><b><span id="meterVal">1</span>%</b><span id="meterTxt">del potencial en uso hoy</span></div>
+      </div>
+    </div>
+    <div class="opt-right">
+      <div class="mods" id="mods"></div>
+      <div class="opt-video"><video muted loop playsinline preload="none" data-lazy poster="assets/video/42648.jpg"><source data-src="assets/video/42648.mp4" type="video/mp4"></video><span class="mono">Tableros listos para dirección</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 09 DIAGNOSTICO ================= -->
+<section class="diag" id="diagnostico" data-scene="09">
   <div class="sec-head">
-    <p class="scene-tag mono dark"><span>ESC. 06</span> Diagnóstico de sus 4 áreas</p>
+    <p class="scene-tag mono"><span>ESC. 09</span> Diagnóstico de sus 4 áreas</p>
     <h2 class="h2 reveal-lines">Primero entender.<br><span class="serif">Después automatizar.</span></h2>
     <p class="lead">Un cuestionario corto por área y una revisión de su Odoo. El resultado es un mapa claro de qué automatizar primero. Nombres de áreas de ejemplo.</p>
   </div>
   <div class="areas">
-    <article class="area tilt" style="--c:var(--ultra)">
+    <article class="area tilt" style="--c:var(--blue)">
       <div class="area-img"><img src="assets/img/6476589.jpg" alt="Tableta con gráficas de resultados" loading="lazy"></div>
       <div class="area-body"><span class="mono">ÁREA 01</span><h3>Administración</h3><p>Facturas, cobranza y conciliaciones sin dobles capturas.</p></div>
     </article>
@@ -287,36 +386,57 @@
       <div class="area-img"><img src="assets/img/3184465.jpg" alt="Apretón de manos en una reunión" loading="lazy"></div>
       <div class="area-body"><span class="mono">ÁREA 02</span><h3>Ventas</h3><p>Cotizaciones y seguimiento a clientes que no se quedan en el correo.</p></div>
     </article>
-    <article class="area tilt" style="--c:var(--mint)">
+    <article class="area tilt" style="--c:var(--cyan)">
       <div class="area-img"><img src="assets/img/4483942.jpg" alt="Persona revisando inventario con tableta" loading="lazy"></div>
       <div class="area-body"><span class="mono">ÁREA 03</span><h3>Compras e inventario</h3><p>Alertas de stock bajo y órdenes de compra a tiempo.</p></div>
     </article>
-    <article class="area tilt" style="--c:var(--plum)">
+    <article class="area tilt" style="--c:var(--violet)">
       <div class="area-img"><img src="assets/img/7688336.jpg" alt="Equipo trabajando en una mesa vista desde arriba" loading="lazy"></div>
       <div class="area-body"><span class="mono">ÁREA 04</span><h3>Operación</h3><p>Entregas, incidencias y tareas del día con responsable claro.</p></div>
     </article>
   </div>
-
   <div class="matrix-wrap">
     <div class="matrix-copy">
       <h3 class="h3">Mapa de mejoras</h3>
       <p>Cada automatización se ubica por impacto y esfuerzo. Arrancamos por las ganancias rápidas, arriba a la izquierda. Pase el cursor por los puntos.</p>
       <ul class="legend">
-        <li style="--c:var(--ultra)">Administración</li><li style="--c:var(--amber)">Ventas</li><li style="--c:var(--mint)">Compras e inventario</li><li style="--c:var(--plum)">Operación</li>
+        <li style="--c:var(--blue)">Administración</li><li style="--c:var(--amber)">Ventas</li><li style="--c:var(--cyan)">Compras e inventario</li><li style="--c:var(--violet)">Operación</li>
       </ul>
     </div>
     <div class="matrix" id="matrix">
       <span class="q q1">Ganancias rápidas</span><span class="q q2">Proyectos clave</span><span class="q q3">Cuando haya tiempo</span><span class="q q4">Revisar después</span>
-      <span class="ax ax-y mono">IMPACTO ↑</span><span class="ax ax-x mono">ESFUERZO →</span>
+      <span class="ax ax-x mono">ESFUERZO →</span>
       <div class="mtip" id="mtip"></div>
     </div>
   </div>
 </section>
 
-<!-- ================= ESCENA 07 · PLAN ================= -->
-<section class="plan" id="plan" data-scene="07">
+<!-- ================= 10 DOCUMENTACION ================= -->
+<section class="docs" id="docs" data-scene="10">
+  <div class="docs-grid">
+    <div class="docs-copy">
+      <p class="scene-tag mono"><span>ESC. 10</span> Documentado para su equipo</p>
+      <h2 class="h2 reveal-lines">Todo queda<br><span class="serif">en sus manos.</span></h2>
+      <p class="lead">Ustedes quieren usarlo y mantenerlo internamente. Por eso cada entrega incluye su documentación en español.</p>
+      <ol class="docs-list">
+        <li><b>Manual de uso</b><span>Para el equipo: qué hace cada flujo y qué hacer si algo cambia.</span></li>
+        <li><b>Guía de mantenimiento</b><span>Para quien administre n8n y Odoo: accesos, reglas y ajustes.</span></li>
+        <li><b>Mapa de flujos</b><span>Cada flujo explicado paso a paso, con capturas.</span></li>
+        <li><b>Respaldo de flujos</b><span>Copia exportada de todo, lista para restaurar.</span></li>
+      </ol>
+    </div>
+    <div class="docs-stage" aria-hidden="true">
+      <div class="doc d3"><div class="doc-h"><span class="mono">DOC 03</span><b>Mapa de flujos</b></div><div class="doc-flow"><i></i><em></em><i></i><em></em><i></i><em></em><i></i></div><div class="doc-l w90"></div><div class="doc-l w70"></div><div class="doc-l w80"></div><div class="doc-l w60"></div></div>
+      <div class="doc d2"><div class="doc-h"><span class="mono">DOC 02</span><b>Guía de mantenimiento</b></div><div class="doc-l w80"></div><div class="doc-l w65"></div><div class="doc-code mono">regla: asignar_por_carga<br>área: operación<br>aviso_líder: 24 h</div><div class="doc-l w85"></div><div class="doc-l w55"></div></div>
+      <div class="doc d1"><div class="doc-h"><span class="mono">DOC 01</span><b>Manual de uso</b></div><div class="doc-l w90"></div><div class="doc-l w70"></div><div class="doc-fig"><i></i><i></i><i></i><i></i></div><div class="doc-l w80"></div><div class="doc-l w60"></div><div class="doc-l w75"></div><div class="doc-sign mono">Versión 1.0 · Español</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 11 PLAN ================= -->
+<section class="plan" id="plan" data-scene="11">
   <div class="sec-head">
-    <p class="scene-tag mono dark"><span>ESC. 07</span> El plan</p>
+    <p class="scene-tag mono"><span>ESC. 11</span> El plan</p>
     <h2 class="h2 reveal-lines">Cuatro semanas.<br><span class="serif">Un resultado en cada una.</span></h2>
   </div>
   <div class="timeline">
@@ -334,17 +454,18 @@
   </div>
 </section>
 
-<!-- ================= ESCENA 08 · FINAL ================= -->
-<section class="finale" data-scene="08">
+<!-- ================= 12 FINAL ================= -->
+<section class="finale" data-scene="12">
   <div class="finale-media">
-    <video muted loop playsinline preload="none" data-lazy poster="assets/video/31590.jpg"><source data-src="assets/video/31590.mp4" type="video/mp4"></video>
+    <img class="finale-img" src="assets/img/12316041.jpg" alt="" loading="lazy">
+    <video muted loop playsinline preload="none" data-lazy poster="assets/video/44688.jpg"><source data-src="assets/video/44688.mp4" type="video/mp4"></video>
     <div class="finale-shade"></div>
   </div>
   <div class="finale-inner">
-    <p class="scene-tag mono"><span>ESC. 08</span> Siguiente escena</p>
+    <p class="scene-tag mono"><span>ESC. 12</span> Siguiente escena</p>
     <h2 class="finale-title"><span class="ln">Su equipo,</span><span class="ln serif">en automático.</span></h2>
-    <p class="lead light">El siguiente paso es simple: crear la etapa 1 en Freelancer. Ese mismo día le envío el cuestionario y empezamos.</p>
-    <a href="#top" class="btn btn-light magnetic"><span>Volver al inicio</span><i class="arr">↑</i></a>
+    <p class="lead">El siguiente paso es simple: crear la etapa 1 en Freelancer. Ese mismo día le envío el cuestionario y empezamos.</p>
+    <a href="#top" class="btn btn-primary magnetic"><span>Volver al inicio</span><i class="arr">↑</i></a>
   </div>
   <div class="credits mono">
     <div><span>Preparado para</span><b>Carlos</b></div>
@@ -361,6 +482,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script src="js/sim.js"></script>
+<script src="js/extras.js"></script>
 <script src="js/main.js"></script>
 <script type="module" src="js/core3d.js"></script>
 </body>
